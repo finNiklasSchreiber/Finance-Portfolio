@@ -1,0 +1,612 @@
+
+    <!DOCTYPE html>
+
+    <html>
+
+    <head>
+        <meta charset="UTF-8">
+        <title>Indicator - MSFT</title>
+
+        <style>
+
+            body {
+                font-family: Arial, sans-serif;
+                max-width: 1000px;
+                margin: 40px auto;
+                padding: 0 30px;
+            }
+
+            h1 {
+                margin-bottom: 5px;
+                font-size: 32px;
+                letter-spacing: 1px;
+                color: #1f4e79;
+            }
+
+            .report-subtitle{
+                color: #555;
+                font-size: 18px;
+                margin-top: 0;
+                margin-bottom: 30px;
+            }
+
+            .company-name{
+                font-size: 24px;
+                font-weight: bold;
+                margin-bottom: 5px;
+            }
+
+            .report-meta{
+                color: #666;
+                font-size: 14px;
+                padding-bottom: 20px;
+                border-bottom: 1px solid #ccc;
+            }
+
+            h2 {
+                margin-top: 45px;
+                margin-bottom: 18px;
+                font-size: 22px;
+                border-left: 4px solid #1f4e79;
+                padding-left: 10px;
+            }
+
+            table {
+                width: 100%;
+                border-collapse: collapse;
+            }
+
+            th,
+            td {
+                padding: 9px;
+                text-align: left;
+                border-bottom: 1px solid #ddd;
+            }
+
+            th {
+                font-weight: bold;
+                text-align: left;
+                border-bottom: 2px solid #333;
+            }
+
+            .numeric {
+                text-align: right;
+            }
+            
+            .report-chart{
+                width: 100%;
+                height: auto;
+                display: block;
+                margin-top: 15px;
+            }
+
+            .growth-positive {
+                color: #2e7d32;
+            }
+
+            .growth-negative {
+                 color: #c62828;
+            }
+
+        </style>
+    </head>
+
+    <body>
+
+        <header class="report-header">
+
+            <h1>INDICATOR</h1>
+
+            <p class="report-subtitle">
+            Financial Analysis Report
+            </p>
+
+            <div class="company-name">
+            MICROSOFT CORPORATION
+            </div>
+
+            <div class="report-meta">
+            MSFT · Quarterly Analysis
+            </div>
+        </header>
+
+
+        <h2>Financial Overview</h2>
+
+        <table>
+
+            <tr>
+                <th>Metric</th>
+                <th class="numeric">Value</th>
+            </tr>
+
+            <tr>
+                <td>Revenue</td>
+                <td class="numeric">$82.89B</td>
+            </tr>
+
+            <tr>
+                <td>Gross Profit</td>
+                <td class="numeric">$56.06B</td>
+            </tr>
+
+            <tr>
+                <td>Operating Income</td>
+                <td class="numeric">$38.40B</td>
+            </tr>
+
+            <tr>
+                <td>Net Income</td>
+                <td class="numeric">$31.78B</td>
+            </tr>
+
+            <tr>
+                <td>Free Cash Flow</td>
+                <td class="numeric">$15.80B</td>
+            </tr>
+
+        </table>
+
+
+        <h2>Performance</h2>
+
+        <table>
+
+            <tr>
+                <th>Metric</th>
+                <th class="numeric">Value</th>
+            </tr>
+
+            <tr>
+                <td>Revenue Growth</td>
+                <td class="numeric">
+                    <span class="growth-positive">
+                        1.98%
+                    </span>
+                </td>
+            </tr>
+
+            <tr>
+                <td>FCF Growth</td>
+                <td class="numeric">
+                    <span class="growth-positive">
+                        168.67%
+                    </span>
+                </td>
+            </tr>
+
+            <tr>
+                <td>Gross Margin</td>
+                <td class="numeric">67.63%</td>
+            </tr>
+
+            <tr>
+                <td>Operating Margin</td>
+                <td class="numeric">46.33%</td>
+            </tr>
+
+            <tr>
+                <td>Net Margin</td>
+                <td class="numeric">38.34%</td>
+            </tr>
+
+            <tr>
+                <td>FCF Margin</td>
+                <td class="numeric">19.07%</td>
+            </tr>
+
+        </table>
+        
+        <h2>Balance Sheet</h2>
+
+        <table>
+            <tr>
+                 <th>Metric</th>
+                 <th class="numeric">Value</th>
+             </tr>
+            <tr>
+                <td>Cash and Cash Equivalents</td>
+                <td class="numeric">$32.10B</td>
+            </tr>
+            <tr>
+             <td>Current Assets</td>
+             <td class="numeric">$175.33B</td>
+            </tr>
+            <tr>
+              <td>Current Liabilities</td>
+                <td class="numeric">$136.66B</td>
+            </tr>
+            <tr>
+                <td>Working Capital</td>
+                <td class="numeric">$38.67B</td>
+            </tr>
+            <tr>
+                <td>Total Assets</td>
+                <td class="numeric">$694.23B</td>
+            </tr>
+            <tr>
+                <td>Total Liabilities</td>
+                <td class="numeric">$279.86B</td>
+            </tr>
+            <tr>
+                <td>Total Equity</td>
+                <td class="numeric">$414.37B</td>
+            </tr>
+        </table>
+        
+        <h2>Balance Sheet Development</h2>
+
+            <img
+                src="MSFT_quarterly_balance_sheet.png"
+                alt="Balance Sheet Development"
+                class="report-chart"
+            >
+            
+        <h2>Revenue Development</h2>
+
+        <img
+            src="MSFT_quarterly_revenue.png"
+            alt="Revenue Development"
+            class="report-chart"
+        >
+
+
+        <h2>Historical Revenue</h2>
+
+        <table>
+
+            <tr>
+                <th>Period</th>
+                <th class="numeric">Revenue</th>
+            </tr>
+
+            
+        <tr>
+            <td>Q4 2016</td>
+            <td class="numeric">$25.83B</td>
+        </tr>
+        
+        <tr>
+            <td>Q4 2017</td>
+            <td class="numeric">$28.92B</td>
+        </tr>
+        
+        <tr>
+            <td>Q4 2018</td>
+            <td class="numeric">$32.47B</td>
+        </tr>
+        
+        <tr>
+            <td>Q3 2019</td>
+            <td class="numeric">$33.05B</td>
+        </tr>
+        
+        <tr>
+            <td>Q4 2019</td>
+            <td class="numeric">$36.91B</td>
+        </tr>
+        
+        <tr>
+            <td>Q1 2020</td>
+            <td class="numeric">$35.02B</td>
+        </tr>
+        
+        <tr>
+            <td>Q3 2020</td>
+            <td class="numeric">$37.15B</td>
+        </tr>
+        
+        <tr>
+            <td>Q4 2020</td>
+            <td class="numeric">$43.08B</td>
+        </tr>
+        
+        <tr>
+            <td>Q1 2021</td>
+            <td class="numeric">$41.71B</td>
+        </tr>
+        
+        <tr>
+            <td>Q3 2021</td>
+            <td class="numeric">$45.32B</td>
+        </tr>
+        
+        <tr>
+            <td>Q4 2021</td>
+            <td class="numeric">$51.73B</td>
+        </tr>
+        
+        <tr>
+            <td>Q1 2022</td>
+            <td class="numeric">$49.36B</td>
+        </tr>
+        
+        <tr>
+            <td>Q3 2022</td>
+            <td class="numeric">$50.12B</td>
+        </tr>
+        
+        <tr>
+            <td>Q4 2022</td>
+            <td class="numeric">$52.75B</td>
+        </tr>
+        
+        <tr>
+            <td>Q1 2023</td>
+            <td class="numeric">$52.86B</td>
+        </tr>
+        
+        <tr>
+            <td>Q3 2023</td>
+            <td class="numeric">$56.52B</td>
+        </tr>
+        
+        <tr>
+            <td>Q4 2023</td>
+            <td class="numeric">$62.02B</td>
+        </tr>
+        
+        <tr>
+            <td>Q1 2024</td>
+            <td class="numeric">$61.86B</td>
+        </tr>
+        
+        <tr>
+            <td>Q3 2024</td>
+            <td class="numeric">$65.58B</td>
+        </tr>
+        
+        <tr>
+            <td>Q4 2024</td>
+            <td class="numeric">$69.63B</td>
+        </tr>
+        
+        <tr>
+            <td>Q1 2025</td>
+            <td class="numeric">$70.07B</td>
+        </tr>
+        
+        <tr>
+            <td>Q3 2025</td>
+            <td class="numeric">$77.67B</td>
+        </tr>
+        
+        <tr>
+            <td>Q4 2025</td>
+            <td class="numeric">$81.27B</td>
+        </tr>
+        
+        <tr>
+            <td>Q1 2026</td>
+            <td class="numeric">$82.89B</td>
+        </tr>
+        
+
+        </table>
+
+
+        <h2>Historical Revenue Growth</h2>
+
+        <table>
+
+            <tr>
+                <th>Period</th>
+                <th class="numeric">Revenue Growth</th>
+            </tr>
+
+            
+        <tr>
+            <td>Q4 2017</td>
+            <td class="numeric">
+                <span class="growth-positive">
+                    11.97%
+                </span>
+            </td>
+        </tr>
+        
+        <tr>
+            <td>Q4 2018</td>
+            <td class="numeric">
+                <span class="growth-positive">
+                    12.29%
+                </span>
+            </td>
+        </tr>
+        
+        <tr>
+            <td>Q3 2019</td>
+            <td class="numeric">
+                <span class="growth-positive">
+                    1.80%
+                </span>
+            </td>
+        </tr>
+        
+        <tr>
+            <td>Q4 2019</td>
+            <td class="numeric">
+                <span class="growth-positive">
+                    11.65%
+                </span>
+            </td>
+        </tr>
+        
+        <tr>
+            <td>Q1 2020</td>
+            <td class="numeric">
+                <span class="growth-negative">
+                    -5.11%
+                </span>
+            </td>
+        </tr>
+        
+        <tr>
+            <td>Q3 2020</td>
+            <td class="numeric">
+                <span class="growth-positive">
+                    6.09%
+                </span>
+            </td>
+        </tr>
+        
+        <tr>
+            <td>Q4 2020</td>
+            <td class="numeric">
+                <span class="growth-positive">
+                    15.94%
+                </span>
+            </td>
+        </tr>
+        
+        <tr>
+            <td>Q1 2021</td>
+            <td class="numeric">
+                <span class="growth-negative">
+                    -3.18%
+                </span>
+            </td>
+        </tr>
+        
+        <tr>
+            <td>Q3 2021</td>
+            <td class="numeric">
+                <span class="growth-positive">
+                    8.66%
+                </span>
+            </td>
+        </tr>
+        
+        <tr>
+            <td>Q4 2021</td>
+            <td class="numeric">
+                <span class="growth-positive">
+                    14.15%
+                </span>
+            </td>
+        </tr>
+        
+        <tr>
+            <td>Q1 2022</td>
+            <td class="numeric">
+                <span class="growth-negative">
+                    -4.58%
+                </span>
+            </td>
+        </tr>
+        
+        <tr>
+            <td>Q3 2022</td>
+            <td class="numeric">
+                <span class="growth-positive">
+                    1.54%
+                </span>
+            </td>
+        </tr>
+        
+        <tr>
+            <td>Q4 2022</td>
+            <td class="numeric">
+                <span class="growth-positive">
+                    5.24%
+                </span>
+            </td>
+        </tr>
+        
+        <tr>
+            <td>Q1 2023</td>
+            <td class="numeric">
+                <span class="growth-positive">
+                    0.21%
+                </span>
+            </td>
+        </tr>
+        
+        <tr>
+            <td>Q3 2023</td>
+            <td class="numeric">
+                <span class="growth-positive">
+                    6.92%
+                </span>
+            </td>
+        </tr>
+        
+        <tr>
+            <td>Q4 2023</td>
+            <td class="numeric">
+                <span class="growth-positive">
+                    9.74%
+                </span>
+            </td>
+        </tr>
+        
+        <tr>
+            <td>Q1 2024</td>
+            <td class="numeric">
+                <span class="growth-negative">
+                    -0.26%
+                </span>
+            </td>
+        </tr>
+        
+        <tr>
+            <td>Q3 2024</td>
+            <td class="numeric">
+                <span class="growth-positive">
+                    6.03%
+                </span>
+            </td>
+        </tr>
+        
+        <tr>
+            <td>Q4 2024</td>
+            <td class="numeric">
+                <span class="growth-positive">
+                    6.17%
+                </span>
+            </td>
+        </tr>
+        
+        <tr>
+            <td>Q1 2025</td>
+            <td class="numeric">
+                <span class="growth-positive">
+                    0.62%
+                </span>
+            </td>
+        </tr>
+        
+        <tr>
+            <td>Q3 2025</td>
+            <td class="numeric">
+                <span class="growth-positive">
+                    10.86%
+                </span>
+            </td>
+        </tr>
+        
+        <tr>
+            <td>Q4 2025</td>
+            <td class="numeric">
+                <span class="growth-positive">
+                    4.63%
+                </span>
+            </td>
+        </tr>
+        
+        <tr>
+            <td>Q1 2026</td>
+            <td class="numeric">
+                <span class="growth-positive">
+                    1.98%
+                </span>
+            </td>
+        </tr>
+        
+
+        </table>
+
+
+    </body>
+
+    </html>
+    
