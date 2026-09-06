@@ -51,13 +51,32 @@ def create_growth_table(historical_growth, period):
 
     return rows
 
+def format_metric(value):
+    if value is None:
+        return "N/A"
+    return f"${value / 1_000_000_000:.2f}B"
+
+def format_percent(value):
+    if value is None:
+        return "N/A"
+    return f"{value:.2f}%"
+
+def growth_class(value):
+    if value is None:
+        return ""
+    if value > 0:
+        return "positive"
+    if value < 0:
+        return "negative"
+    return ""
+
 def calculate_report_metrics(financials):
     # Current values
     revenue_current = financials.revenue.current
-    gross_profit_current = financials.gross_profit.current
-    operating_income_current = financials.operating_income.current
-    net_income_current = financials.net_income.current
-    fcf_current = financials.free_cash_flow.current
+    gross_profit_current = financials.gross_profit.current if financials.gross_profit is not None else None
+    operating_income_current = financials.operating_income.current if financials.operating_income is not None else None
+    net_income_current = financials.net_income.current if financials.net_income is not None else None
+    fcf_current = financials.free_cash_flow.current if financials.free_cash_flow is not None else None
 
     # Current growth
     revenue_growth = calculate_growth(
@@ -65,32 +84,52 @@ def calculate_report_metrics(financials):
         financials.revenue.previous
     )
 
-    fcf_growth = calculate_growth(
-        financials.free_cash_flow.current,
-        financials.free_cash_flow.previous
+    fcf_growth = (
+        calculate_growth(
+            financials.free_cash_flow.current,
+            financials.free_cash_flow.previous
+        )
+        if financials.free_cash_flow is not None
+        else None
     )
 
     # Current margins
-    gross_margin = calculate_margin(
-        financials.gross_profit.current,
-        financials.revenue.current
+    gross_margin = (
+        calculate_margin(
+            financials.gross_profit.current,
+            financials.revenue.current
+        )
+        if financials.gross_profit is not None
+        else None
     )
 
-    operating_margin = calculate_margin(
-        financials.operating_income.current,
-        financials.revenue.current
+    operating_margin = (
+        calculate_margin(
+            financials.operating_income.current,
+            financials.revenue.current
+        )
+        if financials.operating_income is not None
+        else None
     )
 
-    net_margin = calculate_margin(
-        financials.net_income.current,
-        financials.revenue.current
+    net_margin = (
+        calculate_margin(
+            financials.net_income.current,
+            financials.revenue.current
+        )
+        if financials.net_income is not None
+        else None
     )
 
-    fcf_margin = calculate_margin(
-        financials.free_cash_flow.current,
-        financials.revenue.current
+    fcf_margin = (
+        calculate_margin(
+            financials.free_cash_flow.current,
+            financials.revenue.current
+        )
+        if financials.free_cash_flow is not None
+        else None
     )
-
+    #Balance Sheet metrics
     return {
         "revenue_current": revenue_current,
         "gross_profit_current": gross_profit_current,
@@ -102,7 +141,14 @@ def calculate_report_metrics(financials):
         "gross_margin": gross_margin,
         "operating_margin": operating_margin,
         "net_margin": net_margin,
-        "fcf_margin": fcf_margin
+        "fcf_margin": fcf_margin,
+        "cash_current": financials.cash_and_cash_equivalents.current if financials.cash_and_cash_equivalents is not None else None,
+        "total_assets_current": financials.total_assets.current if financials.total_assets is not None else None,
+        "total_liabilities_current": financials.total_liabilities.current if financials.total_liabilities is not None else None,
+        "total_equity_current": financials.total_equity.current if financials.total_equity is not None else None,
+        "current_assets_current": financials.current_assets.current if financials.current_assets is not None else None,
+        "current_liabilities_current": financials.current_liabilities.current if financials.current_liabilities is not None else None,
+        "working_capital_current": financials.working_capital.current if financials.working_capital is not None else None,
     }
 
 #Actual HTML report Structure
@@ -113,7 +159,8 @@ def create_report_html(
     metrics,
     revenue_table,
     growth_table,
-    chart_filename
+    chart_filename,
+    balance_sheet_chart_filename
 ):
     revenue_current = metrics["revenue_current"]
     gross_profit_current = metrics["gross_profit_current"]
@@ -254,27 +301,27 @@ def create_report_html(
 
             <tr>
                 <td>Revenue</td>
-                <td class="numeric">${revenue_current / 1_000_000_000:.2f}B</td>
+                <td class="numeric">{format_metric(revenue_current)}</td>
             </tr>
 
             <tr>
                 <td>Gross Profit</td>
-                <td class="numeric">${gross_profit_current / 1_000_000_000:.2f}B</td>
+                <td class="numeric">{format_metric(gross_profit_current)}</td>
             </tr>
 
             <tr>
                 <td>Operating Income</td>
-                <td class="numeric">${operating_income_current / 1_000_000_000:.2f}B</td>
+                <td class="numeric">{format_metric(operating_income_current)}</td>
             </tr>
 
             <tr>
                 <td>Net Income</td>
-                <td class="numeric">${net_income_current / 1_000_000_000:.2f}B</td>
+                <td class="numeric">{format_metric(net_income_current)}</td>
             </tr>
 
             <tr>
                 <td>Free Cash Flow</td>
-                <td class="numeric">${fcf_current / 1_000_000_000:.2f}B</td>
+                <td class="numeric">{format_metric(fcf_current)}</td>
             </tr>
 
         </table>
@@ -292,8 +339,8 @@ def create_report_html(
             <tr>
                 <td>Revenue Growth</td>
                 <td class="numeric">
-                    <span class="growth-{'positive' if revenue_growth > 0 else 'negative' if revenue_growth < 0 else ''}">
-                        {revenue_growth:.2f}%
+                    <span class="growth-{growth_class(revenue_growth)}">
+                        {format_percent(revenue_growth)}
                     </span>
                 </td>
             </tr>
@@ -301,33 +348,86 @@ def create_report_html(
             <tr>
                 <td>FCF Growth</td>
                 <td class="numeric">
-                    <span class="growth-{'positive' if fcf_growth > 0 else 'negative' if fcf_growth < 0 else ''}">
-                        {fcf_growth:.2f}%
+                    <span class="growth-{growth_class(fcf_growth)}">
+                        {format_percent(fcf_growth)}
                     </span>
                 </td>
             </tr>
 
             <tr>
                 <td>Gross Margin</td>
-                <td class="numeric">{gross_margin:.2f}%</td>
+                <td class="numeric">{format_percent(gross_margin)}</td>
             </tr>
 
             <tr>
                 <td>Operating Margin</td>
-                <td class="numeric">{operating_margin:.2f}%</td>
+                <td class="numeric">{format_percent(operating_margin)}</td>
             </tr>
 
             <tr>
                 <td>Net Margin</td>
-                <td class="numeric">{net_margin:.2f}%</td>
+                <td class="numeric">{format_percent(net_margin)}</td>
             </tr>
 
             <tr>
                 <td>FCF Margin</td>
-                <td class="numeric">{fcf_margin:.2f}%</td>
+                <td class="numeric">{format_percent(fcf_margin)}</td>
             </tr>
 
         </table>
+        
+        <h2>Balance Sheet</h2>
+
+        <table>
+            <tr>
+                 <th>Metric</th>
+                 <th class="numeric">Value</th>
+             </tr>
+            <tr>
+                <td>Cash and Cash Equivalents</td>
+                <td class="numeric">{format_metric(metrics["cash_current"])}</td>
+            </tr>
+            <tr>
+             <td>Current Assets</td>
+             <td class="numeric">{format_metric(metrics["current_assets_current"])}</td>
+            </tr>
+            <tr>
+              <td>Current Liabilities</td>
+                <td class="numeric">{format_metric(metrics["current_liabilities_current"])}</td>
+            </tr>
+            <tr>
+                <td>Working Capital</td>
+                <td class="numeric">{format_metric(metrics["working_capital_current"])}</td>
+            </tr>
+            <tr>
+                <td>Total Assets</td>
+                <td class="numeric">{format_metric(metrics["total_assets_current"])}</td>
+            </tr>
+            <tr>
+                <td>Total Liabilities</td>
+                <td class="numeric">{format_metric(metrics["total_liabilities_current"])}</td>
+            </tr>
+            <tr>
+                <td>Total Equity</td>
+                <td class="numeric">{format_metric(metrics["total_equity_current"])}</td>
+            </tr>
+        </table>
+        
+        <h2>Balance Sheet Development</h2>
+
+            <img
+                src="{balance_sheet_chart_filename}"
+                alt="Balance Sheet Development"
+                class="report-chart"
+            >
+            
+        <h2>Revenue Development</h2>
+
+        <img
+            src="{chart_filename}"
+            alt="Revenue Development"
+            class="report-chart"
+        >
 
 
         <h2>Historical Revenue</h2>
@@ -358,15 +458,6 @@ def create_report_html(
         </table>
 
 
-        <h2>Revenue Development</h2>
-
-        <img
-            src="{chart_filename}"
-            alt="Revenue Development"
-            class="report-chart"
-        >
-
-
     </body>
 
     </html>
@@ -382,10 +473,14 @@ def create_report(
         financials,
         revenue,
         historical_growth,
-        chart_path
+        chart_path,
+        balance_sheet_chart_path
 ):
 
     chart_filename = os.path.basename(chart_path)
+    balance_sheet_chart_filename = os.path.basename(
+        balance_sheet_chart_path
+    )
 
     metrics = calculate_report_metrics(financials)
 
@@ -406,11 +501,15 @@ def create_report(
         metrics,
         revenue_table,
         growth_table,
-        chart_filename
+        chart_filename,
+        balance_sheet_chart_filename
     )
 
-    #Making sure folder exists
-    output_folder = "output"
+    # Making sure folder exists
+    output_folder = os.path.join(
+        "output",
+        "contents"
+    )
     os.makedirs(output_folder, exist_ok=True)
 
     file_path = os.path.join(
@@ -419,14 +518,14 @@ def create_report(
     )
 
     with open(
-        file_path,
-        "w",
-        encoding="utf-8"
+            file_path,
+            "w",
+            encoding="utf-8"
     ) as file:
         file.write(report)
 
     pdf_path = os.path.join(
-        output_folder,
+        "output",
         f"{ticker}_{period}_report.pdf"
     )
 
@@ -442,5 +541,8 @@ def create_report(
             file_path,
             pdf_path
         ],
-        check=True
+        check=True,
+        capture_output=True
     )
+
+    return pdf_path
