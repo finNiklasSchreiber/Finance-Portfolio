@@ -37,14 +37,14 @@
 ## Present Value and Future Value
 - Present Value
   - Represents the value today of a cashflow that will be received in the future
-  - Formula for a single future cashflow: PV = FV / (1 + dr)^n
+  - Formula for a single future cashflow: PV = $\frac{FV}{(1 + dr)^n}$
     - PV = Present Value
     - FV = Future Value
     - dr = discount rate per period
     - n = number of periods
   - Example:
     - What is the PV of €65 received in one year assuming a 10 % discount rate?
-      - PV = 65 / 1.10 = €59.09
+      - PV = $\frac{65}{1.10}$ = €59.09
       - Therefor €65 received one year in the future now has a present value of €59.09 assuming a 10 % discount rate
 - Future Value
   - Represents what a current amount of money will be worth at a future point in time after earning a specific rate of return
@@ -56,7 +56,7 @@
     - What is the FV of €100 invested for one year at 5%:
       - FV = 100 * (1.05) = €105
       - Therefor €100 invested for one year at a 5% annual return now has a future value of €105
-    - Multi-period formula: FV = PV * (1 + r)^n
+    - Multi-period formula: FV = PV * $(1 + r)^n$
       - FV = Future Value
       - PV = Present Value
       - r = rate of return
@@ -65,14 +65,14 @@
   - Suppose you can choose between:
     - €100 today
     - €110 in one year
-    - Assuming a 5 % discount rate: PV = 110 / 1.05 = €104.76
+    - Assuming a 5 % discount rate: PV = $\frac{110}{1.05}$ = €104.76
       - The €110 received in one year has a present value of €104.76
       - Therefor under this discount-rate assumption, the €110 future payment is economically more valuable than receiving €100 today
 
 ## Discount Rate
 - Discount rate is used to convert future cash flows into their present value
-- Formula for a single cash flow: PV = FV / (1 + dr)^n
-- Formula to get the discount rate: dr = (FV / PV)^(1 / n) - 1
+- Formula for a single cash flow: PV = $\frac{FV}{(1 + dr)^n}
+- Formula to get the discount rate: dr = $$(\frac{FV}{PV})^{(\frac{1}{n})} - 1$$
   - dr = discount rate
   - FV = Future Value
   - PV = Present Value
@@ -86,7 +86,7 @@
 - Compounding
   - Compounding is the process through which an investment earns returns on both its original principal and previously accumulated returns
   - Simple Compounding formula for periodic compounding:
-    - FV = PV * (1 + (r / n))^(n * t)
+    - $$FV = PV * (1 + (\frac{r}{n}))^{(n * t)}$$
       - FV = Future Value
       - PV = Present Value
       - r = growth rate
@@ -105,11 +105,11 @@
     - Annuity due
       - Payments occur at the beginning of each period
         - Because of this an annuity due generally has a higher PV than otherwise identical ordinary annuities
-  - PV of an ordinary Annuity: PV = PMT[(1 - (1 + dr)^-n) / dr]
+  - PV of an ordinary Annuity: PV = PMT[(1 - (1 + dr)$^{-n})$ / dr]
     - PMT = payment per period
     - dr = discount rate per period
     - n = number of periods
-  - FV of an ordinary Annuity: FV = PMT [((1 + r)^n - 1) / r]
+  - FV of an ordinary Annuity: $$FV = PMT [\frac{((1 + r)^n - 1)}{r}]$$
   - The term annuity can also be used for financial products, particularly retirement and insurance products
     - Real-World Annuity Products
       - Fixed annuity
@@ -127,11 +127,11 @@
 - A perpetuity is a stream of equal cash flows that continues indefinitely
 - It can therefor be viewed as an annuity with no end date
 - Zero-Growth perpetuity
-  - Formula: PV = CF / dr
+  - Formula: PV = $\frac{CF}{dr}$
   - CF = periodic cash flow
   - dr = discount rate per period
 - Growing perpetuity
-  - Formula: PV = CF₁ / (dr - g)
+  - Formula: PV = $\frac{CF₁}{dr - g}$
   - CF₁ = cash flow in the next period
   - dr = discount rate
   - g = constant growth rate
